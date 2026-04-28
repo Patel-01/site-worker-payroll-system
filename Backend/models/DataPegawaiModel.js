@@ -35,6 +35,10 @@ const DataPegawai = db.define('data_pegawai', {
         type: DataTypes.STRING(50),
         allowNull: false
     },
+    designation: {
+        type: DataTypes.ENUM('Mason', 'Electrician', 'Plumber', 'Supervisor', 'Helper'),
+        allowNull: true
+    },
     tanggal_masuk: {
         type: DataTypes.STRING,
         allowNull: false
