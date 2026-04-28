@@ -10,6 +10,7 @@ import {
     getMe
 } from "../../../../config/redux/action";
 import { ButtonOne, ButtonTwo } from "../../../atoms";
+import { getCurrentDateFormatted } from "../../../../utils/dateUtils";
 
 const PrintPdfLaporanAbsensi = () => {
     const componentRef = useRef();
@@ -176,7 +177,7 @@ const PrintPdfLaporanAbsensi = () => {
                 </div>
                 <div className="py-6">
                     <div className="font-medium text-black text-right dark:text-white">
-                        <span>Karawang, {`${new Date().getDate()} ${bulan} ${tahun}`}</span>
+                        <span>Karawang, {getCurrentDateFormatted()}</span>
                         <br />
                         <span className="p-26">Finance</span>
                         <br />
@@ -185,7 +186,7 @@ const PrintPdfLaporanAbsensi = () => {
                     </div>
                 </div>
                 <div className="italic text-black dark:text-white mt-70">
-                    Dicetak Pada : {`${new Date().getDate()} ${bulan} ${tahun}`}
+                    Dicetak Pada : {getCurrentDateFormatted()}
                 </div>
             </div>
         </>
