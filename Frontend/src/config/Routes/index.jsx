@@ -34,6 +34,8 @@ import {
   UbahPasswordPegawai,
   DataPotongan
 } from '../../pages'
+import DataLembur from '../../pages/Admin/Transaksi/DataLembur';
+import FormAddOvertime from '../../components/molecules/Form/FormOvertime/FormAddOvertime';
 
 const AppRoutes = () => {
   return (
@@ -106,6 +108,14 @@ const AppRoutes = () => {
       <Route
         path='/data-gaji/cetak-gaji/slip-gaji/name/:name'
         element={<PrintPdfSlipGaji />}
+      />
+      <Route
+        path='/admin/transaksi/overtime'
+        element={<DataLembur />}
+      />
+      <Route
+        path='/admin/transaksi/overtime/form-add'
+        element={<FormAddOvertime />}
       />
 
       {/* Laporan Admin */}

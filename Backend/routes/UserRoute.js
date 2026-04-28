@@ -64,6 +64,15 @@ import {
     viewDataGajiSinglePegawaiByYear
 } from '../controllers/Pegawai.js';
 
+import {
+    createOvertimeEntry,
+    getOvertimeEntries,
+    getOvertimeEntryById,
+    updateOvertimeStatus,
+    getOvertimeByEmployee,
+    deleteOvertimeEntry
+} from '../controllers/OvertimeController.js';
+
 const router = express.Router();
 
 // Admin Route :
@@ -117,6 +126,15 @@ router.get('/laporan/absensi/year/:year', verifyUser, adminOnly,viewLaporanAbsen
 router.get('/laporan/slip_gaji/name/:name', verifyUser, adminOnly,viewSlipGajiByName);
 router.get('/laporan/slip_gaji/month/:month',verifyUser, adminOnly, viewSlipGajiByMonth);
 router.get('/laporan/slip_gaji/year/:year',verifyUser, adminOnly, viewSlipGajiByYear);
+
+/* ==== Overtime Management ==== */
+// Overtime entries for site managers
+router.post('/overtime', verifyUser, adminOnly, createOvertimeEntry);
+router.get('/overtime', verifyUser, adminOnly, getOvertimeEntries);
+router.get('/overtime/:id', verifyUser, adminOnly, getOvertimeEntryById);
+router.patch('/overtime/:id/status', verifyUser, adminOnly, updateOvertimeStatus);
+router.get('/overtime/employee/:nik', verifyUser, adminOnly, getOvertimeByEmployee);
+router.delete('/overtime/:id', verifyUser, adminOnly, deleteOvertimeEntry);
 
 /* ==== Ubah Password ==== */
 router.patch('/change_password', verifyUser, changePassword);
