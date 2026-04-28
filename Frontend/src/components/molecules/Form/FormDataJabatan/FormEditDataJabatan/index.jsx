@@ -121,8 +121,14 @@ const FormEditDataJabatan = () => {
                                             id='gajiPokok'
                                             name='gajiPokok'
                                             value={gajiPokok}
-                                            onChange={(e) => setGajiPokok(e.target.value)}
+                                            onChange={(e) => {
+                                                const value = e.target.value;
+                                                if (value >= 0 || value === '') {
+                                                    setGajiPokok(value);
+                                                }
+                                            }}
                                             required
+                                            min="0"
                                             placeholder='Masukkan gaji pokok'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />
@@ -139,8 +145,14 @@ const FormEditDataJabatan = () => {
                                             id='tjTransport'
                                             name='tjTransport'
                                             value={tjTransport}
-                                            onChange={(e) => setTjTransport(e.target.value)}
+                                            onChange={(e) => {
+                                                const value = e.target.value;
+                                                if (value >= 0 || value === '') {
+                                                    setTjTransport(value);
+                                                }
+                                            }}
                                             required
+                                            min="0"
                                             placeholder='Masukkan tunjangan transport'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />
@@ -157,6 +169,7 @@ const FormEditDataJabatan = () => {
                                             value={uangMakan}
                                             onChange={(e) => setUangMakan(e.target.value)}
                                             required
+                                            min="0"
                                             placeholder='Masukkan uang makan'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />

@@ -56,6 +56,15 @@ export const createDataJabatan = async (req, res) => {
     const {
         id_jabatan, nama_jabatan, gaji_pokok, tj_transport, uang_makan
     } = req.body;
+    
+    // Validate that salary values are not negative - TICKET LF-102
+    if (gaji_pokok < 0 || tj_transport < 0 || uang_makan < 0) {
+        return res.status(400).json({ 
+            success: false, 
+            message: "Nilai gaji, tunjangan transport, dan uang makan tidak boleh negatif" 
+        });
+    }
+    
     try {
         if (req.hak_akses === "admin") {
             await DataJabatan.create({
@@ -94,6 +103,13 @@ export const updateDataJabatan = async (req, res) => {
         });
         if (!jabatan) return res.status(404).json({ msg: "Data tidak ditemukan" });
         const { nama_jabatan, gaji_pokok, tj_transport, uang_makan } = req.body;
+        
+        // Validate that salary values are not negative - TICKET LF-102
+        if (gaji_pokok < 0 || tj_transport < 0 || uang_makan < 0) {
+            return res.status(400).json({ 
+                msg: "Nilai gaji, tunjangan transport, dan uang makan tidak boleh negatif" 
+            });
+        }
         if (req.hak_akses === "admin") {
             await DataJabatan.update({
                 nama_jabatan, gaji_pokok, tj_transport, uang_makan

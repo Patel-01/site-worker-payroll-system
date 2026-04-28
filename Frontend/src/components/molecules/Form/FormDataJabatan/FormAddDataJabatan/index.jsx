@@ -71,9 +71,16 @@ const FormAddDataJabatan = () => {
     };
 
     const handleChange = (e) => {
+        const { name, value } = e.target;
+        
+        // Prevent negative values for salary fields
+        if ((name === 'gajiPokok' || name === 'tjTransport' || name === 'uangMakan') && value < 0) {
+            return; // Don't update state if value is negative
+        }
+        
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value,
+            [name]: value,
         });
     };
 
@@ -131,6 +138,7 @@ const FormAddDataJabatan = () => {
                                             value={gajiPokok}
                                             onChange={handleChange}
                                             required
+                                            min="0"
                                             placeholder='Masukkan gaji pokok'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />
@@ -149,6 +157,7 @@ const FormAddDataJabatan = () => {
                                             value={tjTransport}
                                             onChange={handleChange}
                                             required
+                                            min="0"
                                             placeholder='Masukkan tunjangan transport'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />
@@ -165,6 +174,7 @@ const FormAddDataJabatan = () => {
                                             value={uangMakan}
                                             onChange={handleChange}
                                             required
+                                            min="0"
                                             placeholder='Masukkan uang makan'
                                             className='w-full rounded border-[1.5px] border-stroke bg-transparent py-3 px-5 font-medium outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary'
                                         />
